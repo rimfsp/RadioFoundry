@@ -1,0 +1,27 @@
+yaml
+name: Compilar RT3S Custom
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar compilador ARM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gcc-arm-none-eabi python3
+
+      - name: Compilar firmware mduv380
+        run: |
+          make BOARD=mduv380
+
+      - name: Salvar arquivo .bin gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-rt3s-custom
+          path: build/*_codec.bin
