@@ -7,8 +7,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar codigo
+      - name: Baixar codigo e submodulos
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Instalar compilador ARM
         run: |
