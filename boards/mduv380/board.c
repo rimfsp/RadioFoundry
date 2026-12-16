@@ -119,12 +119,12 @@ static bool rx_ext_on;
 
 static const band_t bands[] = {
 	{ 136000000, 174000000, true },
-	{ 380000000, 480000000, true },
+	{ 400000000, 480000000, true },
 #if CONFIG_RX_EXT
 	// Receive only past the rated bands, while the user turns it on: the AT1846S data sheet. Keep these last
 	{ 134000000, 136000000, false },
 	{ 174000000, 260000000, false },
-	{ 350000000, 520000000, false },
+	{ 380000000, 520000000, false },
 #endif
 };
 
